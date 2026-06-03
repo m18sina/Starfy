@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Starfy | Giriş & Kayıt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh;">
+    
+    <div style="margin-bottom: 20px;">
+        <a href="index.html" class="brand-logo" style="transform: scale(1.5);">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <span>Starfy</span>
+        </a>
+    </div>
+
+    <div id="loaderOverlay"><div class="spinner"></div><h3 style="margin-top:15px; color: var(--text);">İşlem Yapılıyor...</h3></div>
+
+    <div class="card" style="width:360px; padding:30px;" id="loginBox">
+        <h2 style="margin-top:0;">Giriş Yap</h2>
+        <div class="form-group"><label>E-Posta</label><input type="email" id="loginEmail" placeholder="mail@ornek.com"></div>
+        <div class="form-group"><label>Şifre</label><input type="password" id="loginSifre" placeholder="••••••"></div>
+        <button class="btn" style="width:100%; justify-content:center;" onclick="loginIslemi()">Giriş Yap</button>
+        <p style="text-align:center; font-size:0.9rem; margin-top:15px;">Hesabın yok mu? <a href="#" onclick="toggleAuthView()" style="color:var(--secondary); font-weight:600;">Kayıt Ol</a></p>
+    </div>
+
+    <div class="card" style="width:360px; padding:30px; display:none;" id="registerBox">
+        <h2 style="margin-top:0;">Kayıt Ol</h2>
+        <div class="form-group"><label>Ad Soyad</label><input type="text" id="regAd" placeholder="Ahmet Yılmaz"></div>
+        <div class="form-group"><label>E-Posta</label><input type="email" id="regEmail" placeholder="mail@ornek.com"></div>
+        <div class="form-group"><label>Telefon</label><input type="tel" id="regTel" placeholder="0555..."></div>
+        <div class="form-group"><label>Adres (İl/İlçe)</label><input type="text" id="regAdres" placeholder="İstanbul, Kadıköy"></div>
+        <div class="form-group"><label>Şifre</label><input type="password" id="regSifre" placeholder="••••••"></div>
+        <button class="btn" style="width:100%; justify-content:center;" onclick="kayitIslemi()">Kayıt Ol ve Giriş Yap</button>
+        <p style="text-align:center; font-size:0.9rem; margin-top:15px;">Zaten üye misin? <a href="#" onclick="toggleAuthView()" style="color:var(--secondary); font-weight:600;">Giriş Yap</a></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

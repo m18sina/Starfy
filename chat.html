@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Starfy | Canlı Takas Odası</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <span>Starfy</span>
+        </a>
+        <div class="nav-right"><a href="profil.html" class="btn">Profile Dön</a></div>
+    </header>
+
+    <!-- 3 Sütunlu Tasarım: Inbox (Sol) - Mesaj (Orta) - Havuz (Sağ) -->
+    <div style="display:flex; height: calc(100vh - 70px); background:var(--bg);">
+        
+        <!-- SÜTUN 1: İNBOX (GELEN KUTUSU) -->
+        <div style="width: 280px; border-right: 1px solid var(--border); display:flex; flex-direction:column; background:var(--card-bg);">
+            <div style="padding:15px; border-bottom: 1px solid var(--border); font-weight:bold;">✉️ Gelen Kutusu</div>
+            <div id="inboxList" style="flex:1; overflow-y:auto; padding:10px;">
+                <!-- JavaScript burayı dolduracak -->
+            </div>
+        </div>
+
+        <!-- EĞER ODA SEÇİLMEDİYSE GÖSTERİLECEK BOŞ EKRAN -->
+        <div id="emptyChatState" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--text-light);">
+            <svg style="width:100px; height:100px; opacity:0.3; margin-bottom:20px;" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z" />
+            </svg>
+            <h3>Sohbet başlatmak için soldan bir konuşma seçin</h3>
+        </div>
+
+        <!-- SÜTUN 2: MESAJLAŞMA ALANI -->
+        <div id="chatMiddle" style="flex: 1; display:flex; flex-direction:column; position:relative; background:var(--bg); display:none;">
+            <div class="chat-messages" id="chatMsgs" style="flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;"></div>
+            <div style="padding:15px; background:var(--card-bg); display:flex; gap:10px; border-top:1px solid var(--border);">
+                <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." style="margin:0; width:100%; padding:12px; border-radius:8px; border:1px solid var(--border); outline:none; background:var(--bg); color:var(--text);" onkeypress="if(event.key === 'Enter') sendMsg()">
+                <button class="btn" onclick="sendMsg()">Gönder</button>
+            </div>
+        </div>
+
+        <!-- SÜTUN 3: TAKAS HAVUZU -->
+        <div id="chatRight" style="width: 320px; border-left: 1px solid var(--border); display:flex; flex-direction:column; padding:15px; background:var(--card-bg); gap:15px; overflow-y:auto; display:none;">
+            <h3 style="margin:0; text-align:center;">🤝 Takas Havuzu</h3>
+            
+            <div class="trade-box">
+                <h4>Alıcının Teklifleri</h4>
+                <div id="myOffersList" style="font-size:0.85rem; color:var(--text-light);"></div>
+            </div>
+
+            <div class="trade-box">
+                <h4>Satıcının Teklifleri</h4>
+                <div id="theirOffersList" style="font-size:0.85rem; color:var(--text-light);"></div>
+            </div>
+
+            <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border);">
+                <label style="font-size:0.75rem; font-weight:bold; display:block; margin-bottom:5px;">Havuzuna Ürün/Nakit Ekle:</label>
+                <input type="text" id="sidebarOfferInput" placeholder="Örn: Nakit 5000 TL" style="padding:6px; font-size:0.8rem; width:100%; box-sizing:border-box; margin-bottom:6px; background:var(--card-bg); color:var(--text); border:1px solid var(--border); border-radius:4px;">
+                <button class="btn" style="width:100%; font-size:0.8rem; padding:6px; justify-content:center;" onclick="addOfferToPool()">Havuza Ekle</button>
+            </div>
+            
+            <div style="margin-top:auto; display:flex; flex-direction:column; gap:10px;">
+                <button class="btn" id="lockBtn" style="justify-content:center; padding:12px;" onclick="acceptTrade()">Teklifi Onayla</button>
+                <div id="statusBox" style="font-size:0.75rem; text-align:center; font-weight:bold; color:var(--secondary);">Bağlantı Kuruluyor...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = () => {
+            if(!localStorage.getItem('user')) {
+                alert("Önce sisteme giriş yapmalısınız.");
+                window.location.href = 'index.html';
+                return;
+            }
+            initApp();
+            
+            // Eğer URL'de parametre varsa sohbet ve havuz alanını göster, boş ekranı gizle
+            const urlParams = new URLSearchParams(window.location.search);
+            if(urlParams.get('productId') && urlParams.get('buyer')) {
+                document.getElementById('emptyChatState').style.display = 'none';
+                document.getElementById('chatMiddle').style.display = 'flex';
+                document.getElementById('chatRight').style.display = 'flex';
+            }
+        };
+        window.onunload = () => { if(chatInterval) clearInterval(chatInterval); };
+    </script>
+</body>
+</html>

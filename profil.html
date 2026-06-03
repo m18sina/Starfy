@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Starfy | Profilim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <span>Starfy</span>
+        </a>
+        <div class="nav-right">
+            <button class="btn" onclick="window.location.href='index.html'">← Ana Sayfa</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div style="text-align:center; margin-bottom:20px;">
+                <img src="https://via.placeholder.com/100" id="profileAvatar" class="user-avatar" style="width:100px; height:100px; margin-bottom:10px; display:block; margin:auto; border-radius:50%;">
+                <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="changeAvatar(this)">
+                <button onclick="document.getElementById('avatarInput').click()" style="background:none; border:none; color:var(--secondary); font-size:0.8rem; cursor:pointer;">Fotoğraf Değiştir</button>
+            </div>
+            <h3 id="profileName">Kullanıcı Adı</h3>
+            <p id="profileEmail" style="font-size:0.8rem; color:var(--text-light); margin-bottom:5px;"></p>
+            <p id="profileTel" style="font-size:0.8rem; color:var(--text-light); margin-bottom:5px;"></p>
+            <p id="profileAdres" style="font-size:0.8rem; color:var(--text-light); margin-bottom:20px;"></p>
+            <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="cikisYap()">Çıkış Yap</button>
+        </aside>
+
+        <main>
+            <h2>Aktif İlanlarım (Yatay Kaydırılabilir)</h2>
+            <div class="horizontal-scroll" id="myListings"></div>
+
+            <h2 style="margin-top:40px;">Mesajlarım & Takas Teklifleri</h2>
+            <div class="grid" id="myChats">
+                <div class="card" onclick="window.location.href='chat.html'" style="padding:15px; cursor:pointer;">
+                    <h4>🤝 Canlı Takas Odası #1042</h4>
+                    <p style="font-size:0.8rem; color:var(--text-light);">Son mesaj: Teklifi kabul ettim, onay bekliyorum.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>window.onload = () => { initApp(); renderProfil(); }</script>
+</body>
+</html>

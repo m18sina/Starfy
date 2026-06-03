@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Starfy | Yeni İlan Ekle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <span>Starfy</span>
+        </a>
+        <div class="nav-right">
+            <a href="index.html" class="btn" style="background:var(--border); color:var(--text)">Vazgeç</a>
+        </div>
+    </header>
+
+    <div class="container" style="max-width:600px;">
+        <div class="card" style="padding:30px; width:100%;">
+            <h2>Yeni Ürün Listele</h2>
+            
+            <div class="form-group">
+                <label>Ürün Başlığı</label>
+                <input type="text" id="title" placeholder="Örn: Temiz iPhone 13">
+            </div>
+            
+            <div class="form-group">
+                <label>Ana Kategori</label>
+                <select id="listingCategory" onchange="updateListingSubcategories()"></select>
+            </div>
+            
+            <div class="form-group" id="subCategoryGroup" style="display:none;">
+                <label>Alt Kategori</label>
+                <select id="listingSubcategory" onchange="updateListingBrands()"></select>
+            </div>
+            
+            <div class="form-group" id="brandGroup" style="display:none;">
+                <label>Marka / Üretici</label>
+                <select id="listingBrand"></select>
+            </div>
+
+            <div class="form-group">
+                <label>İlan Türü</label>
+                <select id="type" onchange="document.getElementById('priceGroup').style.display = this.value==='takas'?'none':'block'">
+                    <option value="satis">Sadece Satış</option>
+                    <option value="takas">Sadece Takas</option>
+                    <option value="ikisi">Hem Satış Hem Takas</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="priceGroup">
+                <label>Fiyat (TL)</label>
+                <input type="number" id="price" placeholder="Örn: 32000">
+            </div>
+            
+            <div class="form-group">
+                <label>Ürün Görselleri (Birden fazla seçebilirsiniz)</label>
+                <input type="file" id="mediaImg" accept="image/*" multiple>
+            </div>
+            
+            <div class="form-group">
+                <label>Ürün Videosu (İsteğe Bağlı)</label>
+                <input type="file" id="mediaVid" accept="video/*">
+            </div>
+            
+            <div class="form-group">
+                <label>Açıklama</label>
+                <textarea id="desc" rows="4" placeholder="Ürünün kozmetik ve çalışma durumu hakkında bilgi verin..."></textarea>
+            </div>
+            
+            <button class="btn" style="width:100%; justify-content:center;" onclick="saveNewListing()">İlanı Canlıya Al</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = () => { 
+            // Güvenlik Kontrolü: Giriş yapmayan kullanıcıyı içeri almaz
+            if(!localStorage.getItem('user')) {
+                alert("İlan eklemek için giriş yapmalısınız.");
+                window.location.href = 'auth.html';
+                return;
+            }
+            initApp(); 
+            initListingSelects(); 
+        };
+    </script>
+</body>
+</html>

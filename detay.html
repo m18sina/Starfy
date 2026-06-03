@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Starfy | İlan Detayı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <span>Starfy</span>
+        </a>
+        <div class="nav-right">
+            <button class="btn" onclick="window.location.href='index.html'">← Ana Sayfa</button>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="card" style="width: 100%; padding: 30px; display: flex; gap: 30px; flex-direction: row; flex-wrap: wrap;" id="detayIcerik"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = () => { 
+            initApp(); 
+            let container = document.getElementById('detayIcerik');
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = parseInt(urlParams.get('id'));
+            let products = JSON.parse(localStorage.getItem('products')) || [];
+            let p = products.find(x => x.id === id);
+
+            if(!p) { container.innerHTML = '<h2>İlan bulunamadı.</h2>'; return; }
+
+            let currentUser = JSON.parse(localStorage.getItem('user'));
+
+            // ÇOKLU FOTOĞRAFLARI SLIDER'A BASMA
+            let slidesHTML = "";
+            if(p.mediaImgs && p.mediaImgs.length > 0) {
+                p.mediaImgs.forEach((imgSrc, idx) => {
+                    slidesHTML += `<div class="slide-item ${idx === 0 ? 'active' : ''}"><img src="${imgSrc}"></div>`;
+                });
+            } else {
+                slidesHTML += `<div class="slide-item active"><img src="${p.media}"></div>`;
+            }
+            
+            // FOTOLARDAN SONRA VİDEO ENTEGRASYONU
+            if(p.mediaVid && p.mediaVid.trim() !== "") {
+                slidesHTML += `<div class="slide-item"><video src="${p.mediaVid}" controls style="width:100%; height:100%; object-fit:contain;"></video></div>`;
+            }
+
+            // KENDİ İLANI MI KONTROLÜ
+            let actionButtonHtml = "";
+            if(currentUser && currentUser.name === p.seller) {
+                actionButtonHtml = `<div style="background:var(--bg); border:1px dashed var(--secondary); text-align:center; padding:12px; border-radius:8px; font-weight:bold; color:var(--secondary);">ℹ️ Bu sizin kendi ilanınızdır.</div>`;
+            } else {
+                actionButtonHtml = `<button class="btn" style="margin-top:auto; font-size:1.1rem; justify-content:center;" onclick="window.location.href='chat.html?productId=${p.id}&buyer=' + encodeURIComponent('${currentUser ? currentUser.name : 'Ziyaretçi'}')">💬 İletişime Geç / Takas Teklif Et</button>`;
+            }
+
+            container.innerHTML = `
+                <div style="flex: 1; min-width: 300px;">
+                    <div class="media-container" style="border-radius:12px; background:#000; position:relative;">
+                        ${slidesHTML}
+                        <button class="nav-btn prev" onclick="plusSlides(-1)">&#10094;</button>
+                        <button class="nav-btn next" onclick="plusSlides(1)">&#10095;</button>
+                    </div>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 15px; min-width: 300px;">
+                    <h1 style="margin:0; color:var(--primary);">${p.title}</h1>
+                    <div style="font-size: 1.5rem;">${p.type === 'takas' ? '<span class="trade-tag">TAKASLIK</span>' : `<span class="price">${p.price.toLocaleString('tr-TR')} TL</span>`}</div>
+                    
+                    <div style="background:var(--bg); padding:15px; border-radius:8px;">
+                        <p style="margin:0 0 10px 0;">👤 <strong>Satıcı:</strong> ${p.seller}</p>
+                        <p style="margin:0 0 5px 0;"><strong>Kategori:</strong> ${p.category} > ${p.subcategory}</p>
+                        <p style="margin:0 0 5px 0;"><strong>Marka:</strong> ${p.brand || 'Diğer'}</p>
+                        <p style="margin:0;"><strong>Tarih:</strong> ${p.date}</p>
+                    </div>
+                    <div>
+                        <h3 style="margin-top:0;">Açıklama</h3>
+                        <p style="color:var(--text-light);">${p.desc}</p>
+                    </div>
+                    ${actionButtonHtml}
+                </div>
+                ${renderReviews(id)}
+            `;
+            showSlides(0);
+        };
+    </script>
+</body>
+</html>

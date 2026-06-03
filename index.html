@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Starfy | Güvenli Takas ve Alışveriş</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192/3b82f6/ffffff?text=S">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            <span>Starfy</span>
+        </a>
+        <input type="text" class="search-bar" id="searchInput" placeholder="Aradığınız ürünü veya markayı yazın..." onkeyup="renderAnaSayfa()">
+        <div class="nav-right">
+            <button class="btn" onclick="checkAuth('ilan-ekle.html')">+ İlan Ekle</button>
+            <div id="userArea">
+                <a href="auth.html" class="btn" style="background:transparent; color:var(--text); border:1px solid var(--border);">Giriş Yap</a>
+            </div>
+            <button onclick="toggleTheme()" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">🌓</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="filter-box">
+                <h3>Detaylı Filtreleme</h3>
+                <div class="filter-group">
+                    <label>Kategori</label>
+                    <select id="filterCategory" onchange="updateFilterSubcategories()"></select>
+                </div>
+                <div class="filter-group">
+                    <label>Alt Kategori</label>
+                    <select id="filterSubcategory" onchange="updateFilterBrands()" disabled>
+                        <option value="Tümü">Tüm Alt Kategoriler</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Marka</label>
+                    <select id="filterBrand" onchange="renderAnaSayfa()" disabled>
+                        <option value="Tümü">Tüm Markalar</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Fiyat Aralığı (TL)</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" id="minPrice" placeholder="Min" oninput="renderAnaSayfa()">
+                        <input type="number" id="maxPrice" placeholder="Max" oninput="renderAnaSayfa()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANA SAYFA GELEN KUTUSU -->
+            <div class="filter-box" style="margin-top:20px;">
+                <h3>✉️ Gelen Kutusu</h3>
+                <div id="inboxList" style="max-height: 250px; overflow-y:auto; padding-top: 5px;"></div>
+            </div>
+
+            <div class="support-menu" style="margin-top:20px;">
+                <h3>Destek Merkezleri</h3>
+                <button class="btn-support" onclick="alert('Canlı destek başlatılıyor...')">💬 Canlı Destek</button>
+                <button class="btn-support" onclick="alert('Destek hattı: 444 0 242')">📞 Müşteri Hizmetleri</button>
+            </div>
+        </aside>
+        
+        <main>
+            <div class="grid" id="urunGrid"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onpageshow = () => {
+            initApp();
+            if(document.getElementById('filterCategory')) initFilterSelects();
+            renderAnaSayfa();
+            if(localStorage.getItem('user')) { renderInbox(); } 
+            else { document.getElementById('inboxList').innerHTML = '<p style="font-size:0.8rem; color:var(--text-light); text-align:center;">Sohbetleriniz için giriş yapın.</p>'; }
+        };
+    </script>
+</body>
+</html>
